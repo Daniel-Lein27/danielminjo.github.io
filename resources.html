@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources | ChildGuard UG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #1A4F8B;
+            --primary-dark: #0D3A6A;
+            --primary-light: #4A7FC0;
+            --secondary: #FF6B35;
+            --secondary-dark: #E05A2B;
+            --accent: #3BB273;
+            --accent-light: #4ECB89;
+            --accent-dark: #2F9E5F;
+            --dark: #2D3748;
+            --light: #F7FAFC;
+            --gray: #E2E8F0;
+            --white: #FFFFFF;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #64748B;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.75rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(26, 79, 139, 0.95);
+            box-shadow: var(--shadow-md);
+        }
+
+        header.scrolled .logo-text,
+        header.scrolled .nav-links a {
+            color: var(--white);
+        }
+
+        header.scrolled .btn-outline {
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--dark);
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 12rem 0 6rem;
+            background: linear-gradient(135deg, rgba(26, 79, 139, 0.9) 0%, rgba(26, 79, 139, 0.7) 100%), url('https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Resources Section */
+        .resources {
+            background-color: var(--white);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .resource-card {
+            background-color: var(--light);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+        }
+
+        .resource-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .resource-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .resource-card p {
+            color: #64748B;
+            margin-bottom: 1.5rem;
+        }
+
+        .resource-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .resource-features li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .resource-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .resource-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .resource-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background-color: var(--white);
+            border-radius: 6px;
+            color: var(--primary);
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid var(--gray);
+        }
+
+        .resource-link:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .resource-link i {
+            font-size: 1.25rem;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            background-color: var(--light);
+            text-align: center;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--secondary);
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .resource-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-child-reaching"></i>
+                    </div>
+                    <div class="logo-text">ChildGuard<span>UG</span></div>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="problem.html">Problem</a>
+                    <a href="features.html">Features</a>
+                    <a href="alerts.html">Alerts</a>
+                    <a href="report.html">Missing Child</a>
+                    <a href="report-suspicious.html" class="active">Report Activity</a>
+                    <a href="news-blog.html">News/Blog</a>
+                    <a href="resources.html" class="active">Resources</a>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInUp">Child Safety Resources</h1>
+            <p class="animate__animated animate__fadeInUp animate__delay-1s">Essential guides and information to protect children and prevent missing child cases</p>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="section resources">
+        <div class="container">
+            <div class="section-title slide-up">
+                <h2>Essential Safety Resources</h2>
+                <p>Comprehensive guides and tools to help protect children and respond effectively to emergencies</p>
+            </div>
+            
+            <div class="resources-grid">
+                <!-- Prevention Guide -->
+                <div class="resource-card slide-up" style="animation-delay: 0.1s;">
+                    <div class="resource-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Prevention Guide</h3>
+                    <p>Learn essential strategies to protect children from potential dangers and prevent missing child cases before they happen.</p>
+                    
+                    <ul class="resource-features">
+                        <li>Home safety protocols</li>
+                        <li>Stranger danger education</li>
+                        <li>Online safety measures</li>
+                        <li>Community awareness programs</li>
+                        <li>Emergency contact planning</li>
+                    </ul>
+                    
+                    <div class="resource-links">
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-download"></i>
+                            <span>Download Full Prevention Guide (PDF)</span>
+                        </a>
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Watch Prevention Video Series</span>
+                        </a>
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-book"></i>
+                            <span>Parent's Prevention Handbook</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- What to Do -->
+                <div class="resource-card slide-up" style="animation-delay: 0.2s;">
+                    <div class="resource-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h3>What to Do</h3>
+                    <p>Immediate action steps and protocols to follow when a child goes missing. Every second counts in an emergency.</p>
+                    
+                    <ul class="resource-features">
+                        <li>First 30 minutes checklist</li>
+                        <li>Contacting authorities</li>
+                        <li>Gathering essential information</li>
+                        <li>Community alert procedures</li>
+                        <li>Emotional support guidance</li>
+                    </ul>
+                    
+                    <div class="resource-links">
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-print"></i>
+                            <span>Emergency Action Checklist</span>
+                        </a>
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-phone"></i>
+                            <span>Emergency Contact Numbers</span>
+                        </a>
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-video"></i>
+                            <span>Crisis Response Tutorial</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Signs of Trafficking -->
+                <div class="resource-card slide-up" style="animation-delay: 0.3s;">
+                    <div class="resource-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Signs of Trafficking</h3>
+                    <p>Recognize the warning signs of child trafficking and exploitation to protect vulnerable children in our communities.</p>
+                    
+                    <ul class="resource-features">
+                        <li>Behavioral indicators</li>
+                        <li>Physical warning signs</li>
+                        <li>Environmental red flags</li>
+                        <li>Reporting procedures</li>
+                        <li>Support resources</li>
+                    </ul>
+                    
+                    <div class="resource-links">
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Trafficking Indicators Guide</span>
+                        </a>
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Community Watch Training</span>
+                        </a>
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-hands-helping"></i>
+                            <span>Victim Support Resources</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Safety Checklist -->
+                <div class="resource-card slide-up" style="animation-delay: 0.4s;">
+                    <div class="resource-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Safety Checklist</h3>
+                    <p>Comprehensive safety checklists for homes, schools, and communities to ensure child protection at all levels.</p>
+                    
+                    <ul class="resource-features">
+                        <li>Home safety assessment</li>
+                        <li>School security protocols</li>
+                        <li>Travel safety guidelines</li>
+                        <li>Digital safety measures</li>
+                        <li>Emergency preparedness</li>
+                    </ul>
+                    
+                    <div class="resource-links">
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-list-check"></i>
+                            <span>Complete Safety Checklist</span>
+                        </a>
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home Safety Assessment</span>
+                        </a>
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-school"></i>
+                            <span>School Safety Protocol</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Educational Materials -->
+                <div class="resource-card slide-up" style="animation-delay: 0.5s;">
+                    <div class="resource-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Educational Materials</h3>
+                    <p>Age-appropriate educational resources to teach children about safety, boundaries, and emergency procedures.</p>
+                    
+                    <ul class="resource-features">
+                        <li>Children's safety books</li>
+                        <li>Interactive learning games</li>
+                        <li>Teacher resources</li>
+                        <li>Parent education materials</li>
+                        <li>Community workshop kits</li>
+                    </ul>
+                    
+                    <div class="resource-links">
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-book-open"></i>
+                            <span>Children's Safety Books</span>
+                        </a>
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-gamepad"></i>
+                            <span>Interactive Safety Games</span>
+                        </a>
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <span>Teacher Resource Kit</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Support Services -->
+                <div class="resource-card slide-up" style="animation-delay: 0.6s;">
+                    <div class="resource-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Support Services</h3>
+                    <p>Access to counseling, legal aid, and support services for families affected by missing child cases.</p>
+                    
+                    <ul class="resource-features">
+                        <li>Crisis counseling</li>
+                        <li>Legal assistance</li>
+                        <li>Family support groups</li>
+                        <li>Financial aid resources</li>
+                        <li>Long-term recovery support</li>
+                    </ul>
+                    
+                    <div class="resource-links">
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-heart"></i>
+                            <span>Crisis Counseling Services</span>
+                        </a>
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-balance-scale"></i>
+                            <span>Legal Assistance Program</span>
+                        </a>
+                        <a href="#" class="resource-link">
+                            <i class="fas fa-users"></i>
+                            <span>Family Support Network</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="section quick-actions">
+        <div class="container">
+            <div class="section-title slide-up">
+                <h2>Need Immediate Help?</h2>
+                <p>Quick access to emergency services and support</p>
+            </div>
+            
+            <div class="action-buttons slide-up" style="animation-delay: 0.2s;">
+                <a href="report.html" class="btn btn-primary">
+                    <i class="fas fa-plus-circle"></i> Report a Missing Child
+                </a>
+                <a href="alerts.html" class="btn btn-secondary">
+                    <i class="fas fa-bell"></i> View Active Alerts
+                </a>
+                <a href="tel:911" class="btn btn-primary">
+                    <i class="fas fa-phone"></i> Emergency: 911
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>ChildGuard UG</h3>
+                    <p>Every Child Matters. Every Second Counts.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="report.html"><i class="fas fa-plus-circle"></i> Report a Child</a></li>
+                        <li><a href="alerts.html"><i class="fas fa-bell"></i> View Alerts</a></li>
+                        <li><a href="resources.html"><i class="fas fa-book"></i> Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#prevention"><i class="fas fa-shield-alt"></i> Prevention Guide</a></li>
+                        <li><a href="#what-to-do"><i class="fas fa-exclamation-triangle"></i> What to Do</a></li>
+                        <li><a href="#trafficking"><i class="fas fa-eye"></i> Signs of Trafficking</a></li>
+                        <li><a href="#checklist"><i class="fas fa-clipboard-check"></i> Safety Checklist</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:911"><i class="fas fa-phone"></i> Emergency: 911</a></li>
+                        <li><a href="mailto:help@childguardug.org"><i class="fas fa-envelope"></i> help@childguardug.org</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2025</span> ChildGuard UG. Created by Daniel Minjo for Science Fair 2025.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Intersection Observer for animations
+        const animateElements = document.querySelectorAll('.slide-up, .fade-in');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        animateElements.forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(element);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Resource link click handlers (for demonstration)
+        document.querySelectorAll('.resource-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const resourceName = this.querySelector('span').textContent;
+                alert(`In a real implementation, this would download/open: ${resourceName}`);
+            });
+        });
+    </script>
+</body>
+</html>

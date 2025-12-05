@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report a Missing Child | ChildGuard UG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* Same CSS as before - shortened for brevity */
+        :root {
+            --primary: #1A4F8B;
+            --primary-dark: #0D3A6A;
+            --primary-light: #4A7FC0;
+            --secondary: #FF6B35;
+            --secondary-dark: #E05A2B;
+            --accent: #3BB273;
+            --dark: #2D3748;
+            --light: #F7FAFC;
+            --gray: #E2E8F0;
+            --white: #FFFFFF;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #64748B;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.75rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(26, 79, 139, 0.95);
+            box-shadow: var(--shadow-md);
+        }
+
+        header.scrolled .logo-text,
+        header.scrolled .nav-links a {
+            color: var(--white);
+        }
+
+        header.scrolled .btn-outline {
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--dark);
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 12rem 0 6rem;
+            background: linear-gradient(135deg, rgba(26, 79, 139, 0.9) 0%, rgba(26, 79, 139, 0.7) 100%), url('https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Report Section */
+        .report {
+            background-color: var(--white);
+        }
+
+        .report-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--light);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 79, 139, 0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            font-size: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        /* Contact Information Note */
+        .contact-note {
+            background-color: rgba(26, 79, 139, 0.05);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.9rem;
+        }
+
+        .contact-note i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            color: #64748B;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        .modal-icon {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .modal h3 {
+            text-align: center;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .modal p {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #64748B;
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--secondary);
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .report-form {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-child-reaching"></i>
+                    </div>
+                    <div class="logo-text">ChildGuard<span>UG</span></div>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="problem.html">Problem</a>
+                    <a href="features.html">Features</a>
+                    <a href="alerts.html">Alerts</a>
+                    <a href="report.html">Missing Child</a>
+                    <a href="report-suspicious.html" class="active">Report Activity</a>
+                    <a href="news-blog.html">News/Blog</a>
+                    <a href="resources.html">Resources</a>
+
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInUp">Report a Missing Child</h1>
+            <p class="animate__animated animate__fadeInUp animate__delay-1s">Use this form to immediately alert authorities and the community about a missing child.</p>
+        </div>
+    </section>
+
+    <!-- Report Section -->
+    <section class="section report">
+        <div class="container">
+            <div class="section-title slide-up">
+                <h2>Report Form</h2>
+                <p>Provide as much information as possible to help locate the missing child quickly</p>
+            </div>
+            
+            <div class="report-form slide-up" style="animation-delay: 0.2s;">
+                <form id="missingChildForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="child-name">Child's Full Name</label>
+                        <input type="text" id="child-name" class="form-control" placeholder="Enter child's name" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="child-age">Age</label>
+                            <input type="number" id="child-age" class="form-control" placeholder="Enter age" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="child-gender">Gender</label>
+                            <select id="child-gender" class="form-control" required>
+                                <option value="">Select gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="last-seen">Last Seen Location</label>
+                        <input type="text" id="last-seen" class="form-control" placeholder="Enter location where child was last seen" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="last-seen-date">Last Seen Date</label>
+                            <input type="date" id="last-seen-date" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="last-seen-time">Last Seen Time</label>
+                            <input type="time" id="last-seen-time" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="child-description">Physical Description</label>
+                        <textarea id="child-description" class="form-control" rows="3" placeholder="Height, weight, hair color, distinctive features, clothing last seen wearing" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="child-photo">Upload Photo</label>
+                        <input type="file" id="child-photo" class="form-control" accept="image/*" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reporter-name">Your Name</label>
+                        <input type="text" id="reporter-name" class="form-control" placeholder="Enter your name" required>
+                    </div>
+                    
+                    <!-- UPDATED: Split contact information into two fields -->
+                    <div class="contact-note">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Contact Information:</strong> Please provide at least one contact method so authorities can reach you for updates.
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reporter-phone">Telephone Number</label>
+                            <input type="tel" id="reporter-phone" class="form-control" placeholder="+256 XXX XXX XXX">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reporter-email">Email Address</label>
+                            <input type="email" id="reporter-email" class="form-control" placeholder="your.email@example.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="additional-info">Additional Information (Optional)</label>
+                        <textarea id="additional-info" class="form-control" rows="2" placeholder="Any other relevant information that might help in the search"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary submit-btn" id="submit-report">
+                        <i class="fas fa-paper-plane"></i> Submit Report
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Important Information -->
+    <section class="section" style="background-color: var(--light);">
+        <div class="container">
+            <div class="section-title slide-up">
+                <h2>Important Information</h2>
+                <p>What to do when a child goes missing</p>
+            </div>
+            
+            <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div class="feature-card slide-up" style="animation-delay: 0.1s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <h3>Contact Authorities</h3>
+                    <p>Immediately report to local police and provide them with all details about the missing child.</p>
+                </div>
+                
+                <div class="feature-card slide-up" style="animation-delay: 0.2s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Search Nearby Areas</h3>
+                    <p>Quickly check places the child frequents - friends' houses, playgrounds, schools, etc.</p>
+                </div>
+                
+                <div class="feature-card slide-up" style="animation-delay: 0.3s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Alert Community</h3>
+                    <p>Inform neighbors, community leaders, and local organizations to widen the search.</p>
+                </div>
+                
+                <div class="feature-card slide-up" style="animation-delay: 0.4s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Share Recent Photos</h3>
+                    <p>Provide clear, recent photographs that show the child's face and distinctive features.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>ChildGuard UG</h3>
+                    <p>Every Child Matters. Every Second Counts.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="report.html"><i class="fas fa-plus-circle"></i> Report a Child</a></li>
+                        <li><a href="alerts.html"><i class="fas fa-bell"></i> View Alerts</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Safety Tips</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-book"></i> Prevention Guide</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> What to Do</a></li>
+                        <li><a href="#"><i class="fas fa-exclamation-triangle"></i> Signs of Trafficking</a></li>
+                        <li><a href="#"><i class="fas fa-check-circle"></i> Safety Checklist</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:0800123456"><i class="fas fa-phone"></i> Emergency: 0800-123-456</a></li>
+                        <li><a href="mailto:help@childguardug.org"><i class="fas fa-envelope"></i> help@childguardug.org</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2025</span> ChildGuard UG. Created by Daniel Minjo for Science Fair 2025.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Report Submitted Modal -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Report Submitted Successfully!</h3>
+            <p>Thank you for reporting this missing child. Authorities and the community have been alerted.</p>
+            <p style="margin: 1.5rem 0; font-weight: 500;">Case Number: <span id="caseNumber" style="color: var(--primary);">CG-2023-0425</span></p>
+            <div class="modal-btns">
+                <button id="generate-poster" class="btn btn-primary">
+                    <i class="fas fa-print"></i> Generate Poster
+                </button>
+                <button id="close-modal-btn" class="btn btn-secondary">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Form validation for contact information
+        function validateContactInfo() {
+            const phone = document.getElementById('reporter-phone').value;
+            const email = document.getElementById('reporter-email').value;
+            
+            // At least one contact method is required
+            if (!phone && !email) {
+                alert('Please provide at least one contact method (telephone or email) so authorities can reach you.');
+                return false;
+            }
+            
+            // Validate email format if provided
+            if (email && !isValidEmail(email)) {
+                alert('Please enter a valid email address.');
+                return false;
+            }
+            
+            // Validate phone format if provided
+            if (phone && !isValidPhone(phone)) {
+                alert('Please enter a valid phone number.');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Email validation
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Phone validation (basic international format)
+        function isValidPhone(phone) {
+            const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+            return phoneRegex.test(phone.replace(/[\s\-\(\)]/g, ''));
+        }
+
+        // Form submission handler
+        const missingChildForm = document.getElementById('missingChildForm');
+        const reportModal = document.getElementById('reportModal');
+        const closeModal = document.querySelector('.close-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const generatePosterBtn = document.getElementById('generate-poster');
+        
+        missingChildForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate contact information
+            if (!validateContactInfo()) {
+                return;
+            }
+            
+            // Get form values
+            const childName = document.getElementById('child-name').value;
+            const childAge = document.getElementById('child-age').value;
+            const childGender = document.getElementById('child-gender').value;
+            const lastSeenLocation = document.getElementById('last-seen').value;
+            const lastSeenDate = document.getElementById('last-seen-date').value;
+            const lastSeenTime = document.getElementById('last-seen-time').value;
+            const description = document.getElementById('child-description').value;
+            const reporterName = document.getElementById('reporter-name').value;
+            const reporterPhone = document.getElementById('reporter-phone').value;
+            const reporterEmail = document.getElementById('reporter-email').value;
+            const additionalInfo = document.getElementById('additional-info').value;
+            const photoInput = document.getElementById('child-photo');
+            
+            // Generate a random ID and case number
+            const alertId = Date.now().toString();
+            const caseNumber = 'CG-' + new Date().getFullYear() + '-' + 
+                Math.floor(1000 + Math.random() * 9000);
+            
+            // Update the case number in the modal
+            document.getElementById('caseNumber').textContent = caseNumber;
+            
+            // Create new alert object with all form data
+            const newAlert = {
+                id: alertId,
+                name: childName,
+                age: childAge,
+                gender: childGender,
+                location: lastSeenLocation,
+                description: description,
+                lastSeenDate: lastSeenDate,
+                lastSeenTime: lastSeenTime,
+                reportedAt: new Date().toISOString(),
+                image: '', // Will be updated after reading the file
+                reporterName: reporterName,
+                reporterPhone: reporterPhone,
+                reporterEmail: reporterEmail,
+                additionalInfo: additionalInfo,
+                urgent: true
+            };
+            
+            // Handle the image upload
+            if (photoInput.files && photoInput.files[0]) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    // Set the image data URL
+                    newAlert.image = e.target.result;
+                    
+                    // Add to alerts data and save
+                    let alertsData = [];
+                    const savedAlerts = localStorage.getItem('childGuardAlerts');
+                    if (savedAlerts) {
+                        alertsData = JSON.parse(savedAlerts);
+                    }
+                    alertsData.unshift(newAlert);
+                    localStorage.setItem('childGuardAlerts', JSON.stringify(alertsData));
+                    
+                    // Show the success modal
+                    reportModal.classList.add('show');
+                    document.body.style.overflow = 'hidden';
+                    
+                    // Reset the form
+                    missingChildForm.reset();
+                };
+                
+                reader.readAsDataURL(photoInput.files[0]);
+            } else {
+                // No image provided, use placeholder
+                newAlert.image = 'https://via.placeholder.com/400x300?text=Child+Photo';
+                
+                // Add to alerts data and save
+                let alertsData = [];
+                const savedAlerts = localStorage.getItem('childGuardAlerts');
+                if (savedAlerts) {
+                    alertsData = JSON.parse(savedAlerts);
+                }
+                alertsData.unshift(newAlert);
+                localStorage.setItem('childGuardAlerts', JSON.stringify(alertsData));
+                
+                // Show the success modal
+                reportModal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                
+                // Reset the form
+                missingChildForm.reset();
+            }
+        });
+        
+        closeModal.addEventListener('click', function() {
+            reportModal.classList.remove('show');
+            document.body.style.overflow = '';
+        });
+        
+        closeModalBtn.addEventListener('click', function() {
+            reportModal.classList.remove('show');
+            document.body.style.overflow = '';
+        });
+        
+        generatePosterBtn.addEventListener('click', function() {
+            alert('Poster generated! This would create a printable PDF in a full implementation.');
+            reportModal.classList.remove('show');
+            document.body.style.overflow = '';
+            window.location.href = 'alerts.html';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === reportModal) {
+                reportModal.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Set minimum date to today for last seen date
+        document.getElementById('last-seen-date').min = new Date().toISOString().split('T')[0];
+
+        // Intersection Observer for animations
+        const animateElements = document.querySelectorAll('.slide-up, .fade-in');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        animateElements.forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>

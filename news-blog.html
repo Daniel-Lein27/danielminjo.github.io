@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Alerts | ChildGuard UG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #1A4F8B;
+            --primary-dark: #0D3A6A;
+            --primary-light: #4A7FC0;
+            --secondary: #FF6B35;
+            --secondary-dark: #E05A2B;
+            --accent: #3BB273;
+            --danger: #E53E3E;
+            --warning: #D69E2E;
+            --dark: #2D3748;
+            --light: #F7FAFC;
+            --gray: #E2E8F0;
+            --white: #FFFFFF;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #64748B;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.75rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-danger:hover {
+            background-color: #C53030;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(26, 79, 139, 0.95);
+            box-shadow: var(--shadow-md);
+        }
+
+        header.scrolled .logo-text,
+        header.scrolled .nav-links a {
+            color: var(--white);
+        }
+
+        header.scrolled .btn-outline {
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--dark);
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 12rem 0 6rem;
+            background: linear-gradient(135deg, rgba(26, 79, 139, 0.9) 0%, rgba(26, 79, 139, 0.7) 100%), url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background-color: var(--white);
+            padding: 2rem 0;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 80px;
+            z-index: 900;
+        }
+
+        .filter-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            background-color: var(--gray);
+            color: var(--dark);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            background-color: var(--primary-light);
+            color: var(--white);
+        }
+
+        .filter-btn.active {
+            background-color: var(--secondary);
+            color: var(--white);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: var(--light);
+            border-radius: 6px;
+            padding: 0.5rem 1rem;
+            min-width: 300px;
+        }
+
+        .search-box input {
+            border: none;
+            background: none;
+            outline: none;
+            width: 100%;
+            padding: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Posters Grid */
+        .posters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .poster-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .poster-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .poster-header {
+            padding: 1.5rem;
+            background-color: var(--primary);
+            color: var(--white);
+            position: relative;
+        }
+
+        .alert-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-abuse {
+            background-color: var(--danger);
+        }
+
+        .badge-trafficking {
+            background-color: #9F2B68;
+        }
+
+        .badge-drugs {
+            background-color: var(--warning);
+        }
+
+        .badge-theft {
+            background-color: #3182CE;
+        }
+
+        .badge-other {
+            background-color: #38A169;
+        }
+
+        .poster-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .poster-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .poster-content {
+            padding: 1.5rem;
+        }
+
+        .poster-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .poster-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            margin-bottom: 0.75rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .detail-item i {
+            color: var(--secondary);
+            width: 20px;
+        }
+
+        .reporter-info {
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reporter-contact a {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .whatsapp-link {
+            background-color: #25D366;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .whatsapp-link:hover {
+            background-color: #128C7E;
+        }
+
+        .poster-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--gray);
+        }
+
+        .share-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .share-section h4 {
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .share-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .share-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--gray);
+            color: var(--dark);
+            transition: all 0.3s;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .share-whatsapp:hover { background-color: #25D366; color: white; }
+        .share-facebook:hover { background-color: #1877F2; color: white; }
+        .share-twitter:hover { background-color: #1DA1F2; color: white; }
+        .share-instagram:hover { background-color: #E4405F; color: white; }
+        .share-tiktok:hover { background-color: #000000; color: white; }
+        .share-email:hover { background-color: #EA4335; color: white; }
+
+        .additional-info {
+            background-color: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-style: italic;
+            color: var(--primary-dark);
+        }
+
+        /* No Results */
+        .no-results {
+            text-align: center;
+            padding: 4rem 0;
+            grid-column: 1 / -1;
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--secondary);
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .posters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-child-reaching"></i>
+                    </div>
+                    <div class="logo-text">ChildGuard<span>UG</span></div>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="problem.html">Problem</a>
+                    <a href="features.html">Features</a>
+                    <a href="alerts.html">Alerts</a>
+                    <a href="report.html">Missing Child</a>
+                    <a href="report-suspicious.html">Report Activity</a>
+                    <a href="news-blog.html" class="active">News/Blog</a>
+                    <a href="resources.html">Resources</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInUp">Community Alerts & News</h1>
+            <p class="animate__animated animate__fadeInUp animate__delay-1s">Stay informed about suspicious activities in your area. Report and share to keep our communities safe.</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-container">
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">All Alerts</button>
+                    <button class="filter-btn" data-filter="abuse">Child Abuse</button>
+                    <button class="filter-btn" data-filter="trafficking">Trafficking</button>
+                    <button class="filter-btn" data-filter="drugs">Drug Teaching</button>
+                    <button class="filter-btn" data-filter="theft">Theft</button>
+                    <button class="filter-btn" data-filter="other">Other</button>
+                </div>
+                
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search by location or keyword...">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Posters Grid -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Recent Community Alerts</h2>
+                <p>Generated posters from verified reports. Share to spread awareness.</p>
+            </div>
+            
+            <div class="posters-grid" id="postersContainer">
+                <!-- Posters will be dynamically generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section" style="background-color: var(--white); text-align: center;">
+        <div class="container">
+            <div class="section-title slide-up">
+                <h2>See Something? Say Something!</h2>
+                <p>Your report can save a child's life and prevent crimes in your community</p>
+            </div>
+            <div class="slide-up" style="animation-delay: 0.2s;">
+                <a href="report-suspicious.html" class="btn btn-danger">
+                    <i class="fas fa-exclamation-triangle"></i> Report Suspicious Activity
+                </a>
+                <a href="tel:911" class="btn btn-primary" style="margin-left: 1rem;">
+                    <i class="fas fa-phone"></i> Emergency: Call 911
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>ChildGuard UG</h3>
+                    <p>Every Child Matters. Every Second Counts.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="report-suspicious.html"><i class="fas fa-exclamation-circle"></i> Report Activity</a></li>
+                        <li><a href="news-blog.html"><i class="fas fa-newspaper"></i> News/Blog</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Safety Tips</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Emergency Contacts</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:911"><i class="fas fa-phone"></i> Uganda Police: 911</a></li>
+                        <li><a href="tel:0800123456"><i class="fas fa-phone"></i> Child Protection: 0800-123-456</a></li>
+                        <li><a href="mailto:alerts@childguardug.org"><i class="fas fa-envelope"></i> alerts@childguardug.org</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-exclamation-triangle"></i> Signs to Watch For</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> How to Report Safely</a></li>
+                        <li><a href="#"><i class="fas fa-users"></i> Community Groups</a></li>
+                        <li><a href="#"><i class="fas fa-handshake"></i> Partner with Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2025</span> ChildGuard UG. Created by Daniel Minjo for Science Fair 2025.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">All reports are verified and shared responsibly to protect vulnerable individuals.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Sample Data - In real app, this would come from backend
+        const samplePosters = [
+            {
+                id: 1,
+                type: 'trafficking',
+                title: 'Suspected Child Trafficking Ring',
+                location: 'Kampala, Nakasero Market Area',
+                date: '2025-03-15',
+                description: 'Suspicious vehicles seen picking up children near school. Unmarked vans with tinted windows observed multiple times.',
+                reporterName: 'John M.',
+                reporterPhone: '+256700123456',
+                reporterLocation: 'Kampala',
+                hasImage: true,
+                imageUrl: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80',
+                additionalInfo: 'Vehicles: White Toyota Hiace UBD 234K, Black Nissan Van UAX 789B'
+            },
+            {
+                id: 2,
+                type: 'abuse',
+                title: 'Child Labor Suspected',
+                location: 'Mbarara, Industrial Area',
+                date: '2025-03-14',
+                description: 'Young children seen working in hazardous conditions at construction site during school hours.',
+                reporterName: 'Anonymous',
+                reporterPhone: '',
+                reporterLocation: '',
+                hasImage: false,
+                imageUrl: '',
+                additionalInfo: 'Site manager refuses to show permits. Children appear malnourished.'
+            },
+            {
+                id: 3,
+                type: 'drugs',
+                title: 'Drug Teaching to Minors',
+                location: 'Jinja, Walukuba Estate',
+                date: '2025-03-13',
+                description: 'Group of teenagers being taught how to use and distribute drugs near playground.',
+                reporterName: 'Sarah K.',
+                reporterPhone: '+256701987654',
+                reporterLocation: 'Jinja',
+                hasImage: true,
+                imageUrl: 'https://images.unsplash.com/photo-1542401886-65d6c61db217?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80',
+                additionalInfo: 'Occurs daily between 4-6 PM near the basketball court.'
+            },
+            {
+                id: 4,
+                type: 'theft',
+                title: 'School Bag Thefts Increasing',
+                location: 'Gulu, Pece Stadium Area',
+                date: '2025-03-12',
+                description: 'Multiple reports of school children being robbed of their bags and phones on way home.',
+                reporterName: 'David O.',
+                reporterPhone: '+256772345678',
+                reporterLocation: 'Gulu',
+                hasImage: false,
+                imageUrl: '',
+                additionalInfo: 'Suspects: 2 males aged 20-25, one with facial scar.'
+            },
+            {
+                id: 5,
+                type: 'other',
+                title: 'Suspicious Photographing of Children',
+                location: 'Entebbe, Botanical Gardens',
+                date: '2025-03-11',
+                description: 'Unknown adult taking photos of children without parental consent.',
+                reporterName: 'Anonymous',
+                reporterPhone: '',
+                reporterLocation: '',
+                hasImage: true,
+                imageUrl: 'https://images.unsplash.com/photo-1592564630984-7410ec3c3c04?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80',
+                additionalInfo: 'Male, approximately 40 years, carrying professional camera equipment.'
+            },
+            {
+                id: 6,
+                type: 'abuse',
+                title: 'Physical Abuse Suspected',
+                location: 'Fort Portal, Kazingo Road',
+                date: '2025-03-10',
+                description: 'Loud crying and shouting heard from neighboring house daily. Child shows signs of bruising.',
+                reporterName: 'Grace N.',
+                reporterPhone: '+256751234567',
+                reporterLocation: 'Fort Portal',
+                hasImage: false,
+                imageUrl: '',
+                additionalInfo: 'Address: House No. 45, Kazingo Road. Reported to local authorities.'
+            }
+        ];
+
+        // Get badge class based on type
+        function getBadgeClass(type) {
+            switch(type) {
+                case 'abuse': return 'badge-abuse';
+                case 'trafficking': return 'badge-trafficking';
+                case 'drugs': return 'badge-drugs';
+                case 'theft': return 'badge-theft';
+                default: return 'badge-other';
+            }
+        }
+
+        // Get display text for type
+        function getTypeText(type) {
+            switch(type) {
+                case 'abuse': return 'Child Abuse';
+                case 'trafficking': return 'Trafficking';
+                case 'drugs': return 'Drug Teaching';
+                case 'theft': return 'Theft';
+                default: return 'Other Suspicious';
+            }
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Generate WhatsApp link
+        function generateWhatsAppLink(phone) {
+            if (!phone) return '#';
+            return `https://wa.me/${phone.replace(/\D/g, '')}?text=Hi%2C%20I%20saw%20your%20report%20on%20ChildGuard%20UG%20and%20I%20have%20some%20additional%20information`;
+        }
+
+        // Generate share URLs
+        function getShareUrls(poster) {
+            const text = `Alert: ${poster.title} in ${poster.location}. Reported via ChildGuard UG.`;
+            const url = window.location.href;
+            
+            return {
+                whatsapp: `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`,
+                facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
+                twitter: `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
+                instagram: `https://www.instagram.com/`,
+                tiktok: `https://www.tiktok.com/`,
+                email: `mailto:?subject=${encodeURIComponent(poster.title)}&body=${encodeURIComponent(text + '\n\n' + url)}`
+            };
+        }
+
+        // Render posters
+        function renderPosters(posters) {
+            const container = document.getElementById('postersContainer');
+            
+            if (posters.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search"></i>
+                        <h3>No alerts found</h3>
+                        <p>Try changing your filter or search term</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = posters.map(poster => `
+                <div class="poster-card" data-type="${poster.type}">
+                    <div class="poster-header">
+                        <span class="alert-badge ${getBadgeClass(poster.type)}">${getTypeText(poster.type)}</span>
+                        <h3>${poster.title}</h3>
+                        <div class="poster-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>${poster.location}</span>
+                        </div>
+                        <small><i class="far fa-calendar"></i> Reported: ${formatDate(poster.date)}</small>
+                    </div>
+                    
+                    <div class="poster-content">
+                        ${poster.hasImage ? `
+                            <img src="${poster.imageUrl}" alt="Alert Image" class="poster-image" onerror="this.style.display='none'">
+                        ` : ''}
+                        
+                        <div class="poster-details">
+                            <p>${poster.description}</p>
+                            
+                            <div class="detail-item">
+                                <i class="fas fa-info-circle"></i>
+                                <span><strong>Additional Info:</strong> ${poster.additionalInfo}</span>
+                            </div>
+                        </div>
+                        
+                        ${poster.reporterName ? `
+                            <div class="reporter-info">
+                                <div>
+                                    <strong>Reported by:</strong> ${poster.reporterName}
+                                    ${poster.reporterLocation ? `<br><small>From: ${poster.reporterLocation}</small>` : ''}
+                                </div>
+                                ${poster.reporterPhone ? `
+                                    <div class="reporter-contact">
+                                        <a href="${generateWhatsAppLink(poster.reporterPhone)}" class="whatsapp-link" target="_blank">
+                                            <i class="fab fa-whatsapp"></i> Contact via WhatsApp
+                                        </a>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="poster-footer">
+                        <div class="share-section">
+                            <h4>Share This Alert</h4>
+                            <div class="share-buttons">
+                                ${Object.entries(getShareUrls(poster)).map(([platform, url]) => `
+                                    <a href="${url}" class="share-btn share-${platform}" target="_blank" title="Share on ${platform}">
+                                        <i class="fab fa-${platform}"></i>
+                                    </a>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <div class="additional-info">
+                            <p><i class="fas fa-comment"></i> Contact if you need any additional information about this report.</p>
+                            ${poster.reporterPhone ? `
+                                <p style="margin-top: 0.5rem;">
+                                    <i class="fab fa-whatsapp"></i> 
+                                    <a href="${generateWhatsAppLink(poster.reporterPhone)}" style="color: var(--primary-dark); text-decoration: underline;">
+                                        Contact via WhatsApp
+                                    </a>
+                                </p>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter posters
+        function filterPosters() {
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            let filtered = samplePosters.filter(poster => {
+                const matchesFilter = activeFilter === 'all' || poster.type === activeFilter;
+                const matchesSearch = !searchTerm || 
+                    poster.title.toLowerCase().includes(searchTerm) ||
+                    poster.location.toLowerCase().includes(searchTerm) ||
+                    poster.description.toLowerCase().includes(searchTerm);
+                
+                return matchesFilter && matchesSearch;
+            });
+            
+            renderPosters(filtered);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initial render
+            renderPosters(samplePosters);
+            
+            // Filter button click events
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    filterPosters();
+                });
+            });
+            
+            // Search input event
+            document.getElementById('searchInput').addEventListener('input', filterPosters);
+            
+            // Intersection Observer for animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            // Observe poster cards
+            setTimeout(() => {
+                document.querySelectorAll('.poster-card').forEach(card => {
+                    card.style.opacity = 0;
+                    card.style.transform = 'translateY(30px)';
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    observer.observe(card);
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>

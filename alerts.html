@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Alerts | ChildGuard UG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* Same CSS as before - shortened for brevity */
+        :root {
+            --primary: #1A4F8B;
+            --primary-dark: #0D3A6A;
+            --primary-light: #4A7FC0;
+            --secondary: #FF6B35;
+            --secondary-dark: #E05A2B;
+            --accent: #3BB273;
+            --accent-light: #4ECB89;
+            --accent-dark: #2F9E5F;
+            --dark: #2D3748;
+            --light: #F7FAFC;
+            --gray: #E2E8F0;
+            --white: #FFFFFF;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #64748B;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.75rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-light);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-accent:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(26, 79, 139, 0.95);
+            box-shadow: var(--shadow-md);
+        }
+
+        header.scrolled .logo-text,
+        header.scrolled .nav-links a {
+            color: var(--white);
+        }
+
+        header.scrolled .btn-outline {
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--dark);
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 12rem 0 6rem;
+            background: linear-gradient(135deg, rgba(26, 79, 139, 0.9) 0%, rgba(26, 79, 139, 0.7) 100%), url('https://images.unsplash.com/photo-1485546246426-74dc88dec4d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Alerts Section */
+        .alerts {
+            background-color: var(--white);
+        }
+
+        .alerts-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .alerts-filter {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            background-color: var(--light);
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .alert-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .alert-card {
+            background-color: var(--light);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .alert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .alert-card-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .alert-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .alert-card:hover .alert-card-img img {
+            transform: scale(1.1);
+        }
+
+        .alert-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .alert-card-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .alert-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .alert-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .alert-age {
+            color: #64748B;
+        }
+
+        .alert-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #64748B;
+            margin-bottom: 1rem;
+        }
+
+        .alert-description {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .alert-meta {
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray);
+        }
+
+        .alert-timer {
+            font-size: 0.9rem;
+            color: #64748B;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* UPDATED: Alert actions in straight horizontal line */
+        .alert-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: space-between;
+        }
+
+        .alert-actions .btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            flex: 1;
+            text-align: center;
+            min-width: 0;
+        }
+
+        /* Missing Timer Styles */
+        .missing-timer {
+            background-color: var(--primary-light);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .missing-timer i {
+            color: var(--secondary);
+        }
+
+        /* Reporter info styles */
+        .reporter-info {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .reporter-info div {
+            margin-bottom: 0.5rem;
+        }
+
+        .reporter-info i {
+            color: var(--secondary);
+            width: 16px;
+            text-align: center;
+            margin-right: 0.5rem;
+        }
+
+        /* Print Styles */
+        @media print {
+            header, footer, .alerts-header, .alert-actions, .share-modal, .insight-modal {
+                display: none !important;
+            }
+            
+            .alert-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 2px solid var(--dark);
+                margin-bottom: 20px;
+            }
+            
+            body {
+                background: white;
+                color: black;
+                font-size: 12pt;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+        }
+
+        /* Print Poster Styles */
+        .print-poster {
+            display: none;
+        }
+
+        @media print {
+            .print-poster {
+                display: block;
+                width: 100%;
+                padding: 2rem;
+                text-align: center;
+            }
+            
+            .poster-header {
+                background-color: var(--primary);
+                color: white;
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+            
+            .poster-header h2 {
+                font-size: 24pt;
+                margin: 0;
+            }
+            
+            .poster-content {
+                display: flex;
+                gap: 2rem;
+                margin-bottom: 1rem;
+            }
+            
+            .poster-image {
+                flex: 1;
+            }
+            
+            .poster-image img {
+                max-width: 100%;
+                height: auto;
+                border: 2px solid var(--dark);
+            }
+            
+            .poster-details {
+                flex: 2;
+                text-align: left;
+            }
+            
+            .poster-details h3 {
+                font-size: 18pt;
+                color: var(--primary);
+                margin-bottom: 0.5rem;
+            }
+            
+            .poster-contact {
+                background-color: var(--light);
+                padding: 1rem;
+                border-top: 3px solid var(--secondary);
+            }
+            
+            .urgent-notice {
+                color: var(--secondary);
+                font-weight: bold;
+                font-size: 14pt;
+                margin: 1rem 0;
+            }
+        }
+
+        /* Share Modal */
+        .share-modal, .insight-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .share-modal.show, .insight-modal.show {
+            display: flex;
+        }
+
+        .share-modal-content, .insight-modal-content {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+        }
+
+        .share-modal-close, .insight-modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        .share-modal-title, .insight-modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+            text-align: center;
+        }
+
+        .share-platforms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+        }
+
+        .share-platform {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .share-platform:hover {
+            background-color: var(--gray);
+        }
+
+        .share-platform i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .share-platform.whatsapp i { color: #25D366; }
+        .share-platform.facebook i { color: #1877F2; }
+        .share-platform.twitter i { color: #1DA1F2; }
+        .share-platform.instagram i { color: #E4405F; }
+        .share-platform.gmail i { color: #EA4335; }
+        .share-platform.tiktok i { color: #000000; }
+
+        /* Insight Form Styles */
+        .insight-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 79, 139, 0.1);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--secondary);
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .alerts-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .alerts-filter {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+            
+            .alert-actions {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .alert-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-child-reaching"></i>
+                    </div>
+                    <div class="logo-text">ChildGuard<span>UG</span></div>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="problem.html">Problem</a>
+                    <a href="features.html">Features</a>
+                    <a href="alerts.html" class="active">Alerts</a>
+                    <a href="report.html">Missing Child</a>
+                    <a href="report-suspicious.html" class="active">Report Activity</a>
+                    <a href="news-blog.html">News/Blog</a>
+                    <a href="resources.html">Resources</a>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInUp">Active Missing Child Alerts</h1>
+            <p class="animate__animated animate__fadeInUp animate__delay-1s">Help bring these children home by sharing information and reporting any sightings</p>
+        </div>
+    </section>
+
+    <!-- Alerts Section -->
+    <section class="section alerts">
+        <div class="container">
+            <div class="alerts-header slide-up">
+                <div class="section-title" style="text-align: left; margin-bottom: 0;">
+                    <h2>Active Alerts</h2>
+                    <p>Help bring these children home by sharing information</p>
+                </div>
+                
+                <div class="alerts-filter slide-up" style="animation-delay: 0.2s;">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Last 24h</button>
+                    <button class="filter-btn">Kampala</button>
+                    <button class="filter-btn">Under 12</button>
+                </div>
+            </div>
+            
+            <div class="alert-cards" id="alertCardsContainer">
+                <!-- Alert cards will be loaded from localStorage -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section" style="background-color: var(--light); text-align: center;">
+        <div class="container">
+            <div class="section-title slide-up">
+                <h2>Have Information About a Missing Child?</h2>
+                <p>Your tip could help bring a child home safely</p>
+            </div>
+            <div class="slide-up" style="animation-delay: 0.2s;">
+                <a href="report.html" class="btn btn-primary" style="margin-right: 1rem;">
+                    <i class="fas fa-plus-circle"></i> Report a Case
+                </a>
+                <a href="#" class="btn btn-secondary">
+                    <i class="fas fa-user-secret"></i> Submit Anonymous Tip
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>ChildGuard UG</h3>
+                    <p>Every Child Matters. Every Second Counts.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="report.html"><i class="fas fa-plus-circle"></i> Report a Child</a></li>
+                        <li><a href="alerts.html"><i class="fas fa-bell"></i> View Alerts</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Safety Tips</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-book"></i> Prevention Guide</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> What to Do</a></li>
+                        <li><a href="#"><i class="fas fa-exclamation-triangle"></i> Signs of Trafficking</a></li>
+                        <li><a href="#"><i class="fas fa-check-circle"></i> Safety Checklist</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:911"><i class="fas fa-phone"></i> Emergency: 911</a></li>
+                        <li><a href="mailto:help@childguardug.org"><i class="fas fa-envelope"></i> help@childguardug.org</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2025</span> ChildGuard UG. Created by Daniel Minjo for Science Fair 2025.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Print Poster Template (Hidden) -->
+    <div id="printPoster" class="print-poster">
+        <div class="poster-header">
+            <h2>MISSING CHILD ALERT</h2>
+        </div>
+        <div class="poster-content">
+            <div class="poster-image">
+                <img id="posterChildImage" src="" alt="Missing Child">
+            </div>
+            <div class="poster-details">
+                <h3 id="posterChildName">Child Name</h3>
+                <p><strong>Age:</strong> <span id="posterChildAge">Unknown</span></p>
+                <p><strong>Gender:</strong> <span id="posterChildGender">Unknown</span></p>
+                <p><strong>Last Seen:</strong> <span id="posterLastSeen">Unknown</span></p>
+                <p><strong>Location:</strong> <span id="posterLocation">Unknown</span></p>
+                <p><strong>Description:</strong> <span id="posterDescription">No description available</span></p>
+                <p><strong>Time Missing:</strong> <span id="posterTimeMissing">Unknown</span></p>
+                <div class="urgent-notice">
+                    IF SEEN, PLEASE CONTACT AUTHORITIES IMMEDIATELY
+                </div>
+            </div>
+        </div>
+        <div class="poster-contact">
+            <p><strong>Emergency Contact:</strong> 911 | <strong>Case Number:</strong> <span id="posterCaseNumber">Unknown</span></p>
+            <p><strong>Reporter Contact:</strong> Phone: <span id="posterReporterPhone">Unknown</span> | Email: <span id="posterReporterEmail">Unknown</span></p>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="share-modal" id="shareModal">
+        <div class="share-modal-content">
+            <span class="share-modal-close">&times;</span>
+            <h3 class="share-modal-title">Share This Alert</h3>
+            <div class="share-platforms">
+                <div class="share-platform whatsapp" data-platform="whatsapp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </div>
+                <div class="share-platform facebook" data-platform="facebook">
+                    <i class="fab fa-facebook"></i>
+                    <span>Facebook</span>
+                </div>
+                <div class="share-platform twitter" data-platform="twitter">
+                    <i class="fab fa-twitter"></i>
+                    <span>Twitter</span>
+                </div>
+                <div class="share-platform instagram" data-platform="instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </div>
+                <div class="share-platform gmail" data-platform="gmail">
+                    <i class="fab fa-google"></i>
+                    <span>Gmail</span>
+                </div>
+                <div class="share-platform tiktok" data-platform="tiktok">
+                    <i class="fab fa-tiktok"></i>
+                    <span>TikTok</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Insight Modal -->
+    <div class="insight-modal" id="insightModal">
+        <div class="insight-modal-content">
+            <span class="insight-modal-close">&times;</span>
+            <h3 class="insight-modal-title">Share Your Insight</h3>
+            <form id="insightForm" class="insight-form">
+                <div class="form-group">
+                    <label for="insight-name">Your Name (Optional)</label>
+                    <input type="text" id="insight-name" class="form-control" placeholder="Enter your name">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="insight-contact">Contact Information (Optional)</label>
+                        <input type="text" id="insight-contact" class="form-control" placeholder="Phone or email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="insight-location">Where did you see the child?</label>
+                        <input type="text" id="insight-location" class="form-control" placeholder="Location" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="insight-date">When did you see the child?</label>
+                    <input type="datetime-local" id="insight-date" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="insight-description">Description of what you saw</label>
+                    <textarea id="insight-description" class="form-control" placeholder="Please provide as much detail as possible about what you observed..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="insight-additional">Additional Information (Optional)</label>
+                    <textarea id="insight-additional" class="form-control" placeholder="Any other relevant information..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-accent">
+                    <i class="fas fa-lightbulb"></i> Submit Insight
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Filter buttons for alerts
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                // In a real app, this would filter alerts
+            });
+        });
+
+        // Store for alerts data
+        let alertsData = [];
+
+        // IMPROVED: Calculate time missing with real-time updates and proper minute counting
+        function calculateTimeMissing(lastSeenDate, lastSeenTime) {
+            const lastSeen = new Date(`${lastSeenDate}T${lastSeenTime}`);
+            const now = new Date();
+            const diffMs = now - lastSeen;
+            
+            // If the date is in the future, return "Just now"
+            if (diffMs < 0) {
+                return "Just now";
+            }
+            
+            const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diffMs % (1000 * 60)) / 1000);
+            
+            if (days > 0) {
+                return `${days} day${days > 1 ? 's' : ''}, ${hours} hour${hours > 1 ? 's' : ''}, ${minutes} minute${minutes > 1 ? 's' : ''}`;
+            } else if (hours > 0) {
+                return `${hours} hour${hours > 1 ? 's' : ''}, ${minutes} minute${minutes > 1 ? 's' : ''}`;
+            } else if (minutes > 0) {
+                return `${minutes} minute${minutes > 1 ? 's' : ''}, ${seconds} second${seconds > 1 ? 's' : ''}`;
+            } else {
+                return `${seconds} second${seconds > 1 ? 's' : ''}`;
+            }
+        }
+
+        // Format date for display
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+
+        // Load alerts from localStorage
+        function loadAlerts() {
+            const savedAlerts = localStorage.getItem('childGuardAlerts');
+            if (savedAlerts) {
+                alertsData = JSON.parse(savedAlerts);
+                renderAlerts();
+                // Start real-time updates
+                startRealTimeUpdates();
+            } else {
+                // Default alerts with timestamps
+                const now = new Date();
+                alertsData = [
+                    {
+                        id: '1',
+                        name: 'David Kato',
+                        age: 8,
+                        gender: 'Male',
+                        location: 'Nakawa Market, Kampala',
+                        description: 'Last seen wearing blue shorts and white t-shirt near Nakawa Market.',
+                        lastSeenDate: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 2 days ago
+                        lastSeenTime: '14:30',
+                        reportedAt: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+                        image: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80',
+                        reporterName: 'John Kato',
+                        reporterPhone: '+256 712 345 678',
+                        reporterEmail: 'john.kato@email.com',
+                        urgent: true
+                    },
+                    {
+                        id: '2',
+                        name: 'Sarah Nalwoga',
+                        age: 10,
+                        gender: 'Female',
+                        location: 'Ntinda, Kampala',
+                        description: 'Last seen at school in Ntinda wearing school uniform. Didn\'t return home after classes.',
+                        lastSeenDate: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 1 day ago
+                        lastSeenTime: '16:00',
+                        reportedAt: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+                        image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80',
+                        reporterName: 'Mary Nalwoga',
+                        reporterPhone: '+256 712 345 679',
+                        reporterEmail: 'mary.nalwoga@email.com',
+                        urgent: false
+                    },
+                    {
+                        id: '3',
+                        name: 'James Muwonge',
+                        age: 6,
+                        gender: 'Male',
+                        location: 'Wakiso Town',
+                        description: 'Last seen playing near home in Wakiso town. Wearing red shirt and black shorts.',
+                        lastSeenDate: new Date().toISOString().split('T')[0], // Today
+                        lastSeenTime: new Date(now.getTime() - 35 * 60 * 1000).toTimeString().split(' ')[0].substring(0, 5), // 35 minutes ago
+                        reportedAt: new Date(now.getTime() - 30 * 60 * 1000).toISOString(), // 30 minutes ago
+                        image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80',
+                        reporterName: 'Robert Muwonge',
+                        reporterPhone: '+256 712 345 680',
+                        reporterEmail: 'robert.m@email.com',
+                        urgent: true
+                    }
+                ];
+                saveAlerts();
+                renderAlerts();
+                // Start real-time updates
+                startRealTimeUpdates();
+            }
+        }
+
+        // Start real-time updates for timers
+        function startRealTimeUpdates() {
+            setInterval(() => {
+                updateAllTimers();
+            }, 1000); // Update every second
+        }
+
+        // Update all timers on the page
+        function updateAllTimers() {
+            const timerElements = document.querySelectorAll('.missing-timer span');
+            timerElements.forEach((timer, index) => {
+                if (index < alertsData.length) {
+                    const alert = alertsData[index];
+                    const timeMissing = calculateTimeMissing(alert.lastSeenDate, alert.lastSeenTime);
+                    timer.textContent = `Missing for: ${timeMissing}`;
+                }
+            });
+        }
+
+        // Save alerts to localStorage
+        function saveAlerts() {
+            localStorage.setItem('childGuardAlerts', JSON.stringify(alertsData));
+        }
+
+        // Render alerts to the DOM
+        function renderAlerts() {
+            const alertCardsContainer = document.getElementById('alertCardsContainer');
+            alertCardsContainer.innerHTML = '';
+            
+            alertsData.forEach((alert, index) => {
+                const timeMissing = calculateTimeMissing(alert.lastSeenDate, alert.lastSeenTime);
+                const formattedDate = formatDate(alert.lastSeenDate);
+                
+                const alertCard = document.createElement('div');
+                alertCard.className = 'alert-card slide-up';
+                alertCard.style.animationDelay = `${index * 0.1}s`;
+                alertCard.innerHTML = `
+                    <div class="alert-card-img">
+                        <img src="${alert.image}" alt="Missing child">
+                        ${alert.urgent ? '<span class="alert-badge">URGENT</span>' : ''}
+                    </div>
+                    <div class="alert-card-content">
+                        <div class="alert-card-header">
+                            <div>
+                                <span class="alert-name">${alert.name}</span>
+                                <span class="alert-age">, ${alert.age} years</span>
+                            </div>
+                        </div>
+                        
+                        <!-- UPDATED: Missing Timer with real-time updates -->
+                        <div class="missing-timer">
+                            <i class="fas fa-clock"></i>
+                            <span>Missing for: ${timeMissing}</span>
+                        </div>
+                        
+                        <div class="alert-location">
+                            <i class="fas fa-map-marker-alt"></i> ${alert.location}
+                        </div>
+                        <p class="alert-description">${alert.description}</p>
+                        
+                        <!-- Show both phone and email contacts -->
+                        <div class="reporter-info">
+                            <div><i class="fas fa-user"></i> <strong>Reporter:</strong> ${alert.reporterName}</div>
+                            ${alert.reporterPhone ? `<div><i class="fas fa-phone"></i> <strong>Phone:</strong> ${alert.reporterPhone}</div>` : ''}
+                            ${alert.reporterEmail ? `<div><i class="fas fa-envelope"></i> <strong>Email:</strong> ${alert.reporterEmail}</div>` : ''}
+                            <div><i class="fas fa-calendar"></i> <strong>Last Seen:</strong> ${formattedDate} at ${alert.lastSeenTime}</div>
+                            <div><i class="fas fa-venus-mars"></i> <strong>Gender:</strong> ${alert.gender}</div>
+                        </div>
+                        
+                        <div class="alert-meta">
+                            <div class="alert-timer">
+                                <i class="far fa-clock"></i> 
+                                Reported: ${formatDate(alert.reportedAt?.split('T')[0] || alert.lastSeenDate)}
+                            </div>
+                            <!-- UPDATED: Buttons in straight horizontal line -->
+                            <div class="alert-actions">
+                                <button class="btn btn-primary print-alert" data-id="${alert.id}">
+                                    <i class="fas fa-print"></i> Print
+                                </button>
+                                <button class="btn btn-accent share-insight" data-id="${alert.id}">
+                                    <i class="fas fa-lightbulb"></i> Insight
+                                </button>
+                                <button class="btn btn-secondary share-alert" data-id="${alert.id}">
+                                    <i class="fas fa-share"></i> Share
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                alertCardsContainer.appendChild(alertCard);
+            });
+            
+            // Add event listeners to new buttons
+            document.querySelectorAll('.share-alert').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const alertId = this.getAttribute('data-id');
+                    openShareModal(alertId);
+                });
+            });
+
+            // Add event listeners to print buttons
+            document.querySelectorAll('.print-alert').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const alertId = this.getAttribute('data-id');
+                    printAlert(alertId);
+                });
+            });
+
+            // Add event listeners to share insight buttons
+            document.querySelectorAll('.share-insight').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const alertId = this.getAttribute('data-id');
+                    openInsightModal(alertId);
+                });
+            });
+        }
+
+        // Print alert as poster
+        function printAlert(alertId) {
+            const alert = alertsData.find(a => a.id === alertId);
+            if (!alert) return;
+            
+            const timeMissing = calculateTimeMissing(alert.lastSeenDate, alert.lastSeenTime);
+            const formattedDate = formatDate(alert.lastSeenDate);
+            
+            // Update print poster content
+            document.getElementById('posterChildImage').src = alert.image;
+            document.getElementById('posterChildName').textContent = alert.name;
+            document.getElementById('posterChildAge').textContent = `${alert.age} years`;
+            document.getElementById('posterChildGender').textContent = alert.gender;
+            document.getElementById('posterLastSeen').textContent = `${formattedDate} at ${alert.lastSeenTime}`;
+            document.getElementById('posterLocation').textContent = alert.location;
+            document.getElementById('posterDescription').textContent = alert.description;
+            document.getElementById('posterTimeMissing').textContent = timeMissing;
+            document.getElementById('posterCaseNumber').textContent = `CG-${alert.id}`;
+            document.getElementById('posterReporterPhone').textContent = alert.reporterPhone || 'Not provided';
+            document.getElementById('posterReporterEmail').textContent = alert.reporterEmail || 'Not provided';
+            
+            // Show print dialog
+            const printContent = document.getElementById('printPoster').innerHTML;
+            const originalContent = document.body.innerHTML;
+            
+            document.body.innerHTML = printContent;
+            window.print();
+            document.body.innerHTML = originalContent;
+            
+            // Re-render alerts after printing
+            renderAlerts();
+        }
+
+        // Share modal functionality
+        const shareModal = document.getElementById('shareModal');
+        const shareModalClose = document.querySelector('.share-modal-close');
+        let currentAlertId = null;
+
+        function openShareModal(alertId) {
+            currentAlertId = alertId;
+            shareModal.classList.add('show');
+        }
+
+        function closeShareModal() {
+            shareModal.classList.remove('show');
+        }
+
+        shareModalClose.addEventListener('click', closeShareModal);
+
+        // Insight modal functionality
+        const insightModal = document.getElementById('insightModal');
+        const insightModalClose = document.querySelector('.insight-modal-close');
+        const insightForm = document.getElementById('insightForm');
+
+        function openInsightModal(alertId) {
+            currentAlertId = alertId;
+            insightModal.classList.add('show');
+        }
+
+        function closeInsightModal() {
+            insightModal.classList.remove('show');
+            insightForm.reset();
+        }
+
+        insightModalClose.addEventListener('click', closeInsightModal);
+
+        // Handle insight form submission
+        insightForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const alert = alertsData.find(a => a.id === currentAlertId);
+            if (!alert) return;
+            
+            const insightData = {
+                alertId: currentAlertId,
+                childName: alert.name,
+                insightName: document.getElementById('insight-name').value,
+                insightContact: document.getElementById('insight-contact').value,
+                insightLocation: document.getElementById('insight-location').value,
+                insightDate: document.getElementById('insight-date').value,
+                insightDescription: document.getElementById('insight-description').value,
+                insightAdditional: document.getElementById('insight-additional').value,
+                submittedAt: new Date().toISOString()
+            };
+            
+            // In a real application, this would send data to a server
+            console.log('Insight submitted:', insightData);
+            
+            alert('Thank you for sharing your insight! This information has been forwarded to authorities.');
+            closeInsightModal();
+        });
+
+        // Handle platform selection
+        document.querySelectorAll('.share-platform').forEach(platform => {
+            platform.addEventListener('click', function() {
+                const platformName = this.getAttribute('data-platform');
+                shareAlert(currentAlertId, platformName);
+                closeShareModal();
+            });
+        });
+
+        // Share alert to specific platform
+        function shareAlert(alertId, platform) {
+            const alert = alertsData.find(a => a.id === alertId);
+            if (!alert) return;
+            
+            const timeMissing = calculateTimeMissing(alert.lastSeenDate, alert.lastSeenTime);
+            
+            const shareText = `URGENT: Missing Child Alert\n\nName: ${alert.name}, ${alert.age} years\nMissing for: ${timeMissing}\nLast seen: ${alert.location}\nDescription: ${alert.description}\n\nPlease share and contact authorities if you have any information.\n\n#ChildGuardUG #MissingChild`;
+            const shareUrl = window.location.href.split('#')[0] + `#alert-${alertId}`;
+            
+            let shareLink = '';
+            
+            switch(platform) {
+                case 'whatsapp':
+                    shareLink = `https://wa.me/?text=${encodeURIComponent(shareText + '\n' + shareUrl)}`;
+                    break;
+                case 'facebook':
+                    shareLink = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(shareText)}`;
+                    break;
+                case 'twitter':
+                    shareLink = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+                    break;
+                case 'instagram':
+                    // Instagram doesn't support direct sharing, so we'll open the app
+                    alert('Please copy this alert and share it on Instagram:\n\n' + shareText + '\n' + shareUrl);
+                    return;
+                case 'gmail':
+                    shareLink = `mailto:?subject=Missing Child Alert - ${alert.name}&body=${encodeURIComponent(shareText + '\n\n' + shareUrl)}`;
+                    break;
+                case 'tiktok':
+                    // TikTok doesn't support direct sharing, so we'll open the app
+                    alert('Please copy this alert and share it on TikTok:\n\n' + shareText + '\n' + shareUrl);
+                    return;
+                default:
+                    return;
+            }
+            
+            window.open(shareLink, '_blank');
+        }
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Intersection Observer for animations
+        const animateElements = document.querySelectorAll('.slide-up, .fade-in');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        animateElements.forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(element);
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === shareModal) {
+                closeShareModal();
+            }
+            if (e.target === insightModal) {
+                closeInsightModal();
+            }
+        });
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAlerts();
+        });
+    </script>
+</body>
+</html>

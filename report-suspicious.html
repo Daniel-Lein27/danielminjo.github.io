@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Suspicious Activity | ChildGuard UG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root {
+            --primary: #1A4F8B;
+            --primary-dark: #0D3A6A;
+            --primary-light: #4A7FC0;
+            --secondary: #FF6B35;
+            --secondary-dark: #E05A2B;
+            --danger: #E53E3E;
+            --danger-dark: #C53030;
+            --accent: #3BB273;
+            --accent-light: #4ECB89;
+            --dark: #2D3748;
+            --light: #F7FAFC;
+            --gray: #E2E8F0;
+            --white: #FFFFFF;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #64748B;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.75rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            outline: none;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            background-color: rgba(26, 79, 139, 0.95);
+            box-shadow: var(--shadow-md);
+        }
+
+        header.scrolled .logo-text,
+        header.scrolled .nav-links a {
+            color: var(--white);
+        }
+
+        header.scrolled .btn-outline {
+            border-color: var(--white);
+            color: var(--white);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--dark);
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.active {
+            color: var(--secondary);
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 12rem 0 6rem;
+            background: linear-gradient(135deg, rgba(26, 79, 139, 0.9) 0%, rgba(26, 79, 139, 0.7) 100%), url('https://images.unsplash.com/photo-1583339522870-0d9f28cef33f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-header p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Report Section */
+        .report {
+            background-color: var(--white);
+        }
+
+        .report-form {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--light);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--primary-dark);
+        }
+
+        .form-group label.required::after {
+            content: ' *';
+            color: var(--danger);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray);
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 79, 139, 0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        .optional-note {
+            font-size: 0.85rem;
+            color: #64748B;
+            font-style: italic;
+            margin-top: 0.25rem;
+        }
+
+        .submit-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .submit-buttons .btn {
+            flex: 1;
+        }
+
+        /* Emergency Alert */
+        .emergency-alert {
+            background-color: rgba(229, 62, 62, 0.1);
+            border-left: 4px solid var(--danger);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 2rem;
+        }
+
+        .emergency-alert h3 {
+            color: var(--danger);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            box-shadow: var(--shadow-xl);
+            transform: translateY(20px);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            color: #64748B;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        .modal-icon {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .modal h3 {
+            text-align: center;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .modal p {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #64748B;
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+            position: relative;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            color: var(--secondary);
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .section {
+                padding: 4rem 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .submit-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .report-form {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-child-reaching"></i>
+                    </div>
+                    <div class="logo-text">ChildGuard<span>UG</span></div>
+                </div>
+                <center>
+                <div class="nav-links">
+                    <a href="index.html">Home</a>
+                    <a href="problem.html">Problem</a>
+                    <a href="features.html">Features</a>
+                    <a href="alerts.html">Alerts</a>
+                    <a href="report.html">Missing Child</a>
+                    <a href="report-suspicious.html" class="active">Report Activity</a>
+                    <a href="news-blog.html">News/Blog</a>
+                    <a href="resources.html">Resources</a>
+                    </center>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="animate__animated animate__fadeInUp">Report Suspicious Activity</h1>
+            <p class="animate__animated animate__fadeInUp animate__delay-1s">Help keep our community safe by reporting suspicious activities. All reports are confidential.</p>
+        </div>
+    </section>
+
+    <!-- Emergency Alert -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="emergency-alert slide-up">
+                <h3><i class="fas fa-exclamation-triangle"></i> IMMEDIATE DANGER?</h3>
+                <p>If you witness a child in immediate danger, call emergency services <strong>911</strong> immediately. Do not use this form for emergencies.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Section -->
+    <section class="section report">
+        <div class="container">
+            <div class="section-title slide-up">
+                <h2>Report Form</h2>
+                <p>Provide detailed information about the suspicious activity. All information is confidential.</p>
+            </div>
+            
+            <div class="report-form slide-up" style="animation-delay: 0.2s;">
+                <form id="suspiciousActivityForm" enctype="multipart/form-data">
+                    <!-- Type of Suspicion -->
+                    <div class="form-group">
+                        <label for="suspicion-type" class="required">Type of Suspicious Activity</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="child-abuse" name="suspicion-type" value="child-abuse">
+                                <label for="child-abuse">Child Abuse</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="trafficking" name="suspicion-type" value="trafficking">
+                                <label for="trafficking">Child Trafficking</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="drug-teaching" name="suspicion-type" value="drug-teaching">
+                                <label for="drug-teaching">Drug Teaching/Involvement</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="theft" name="suspicion-type" value="theft">
+                                <label for="theft">Theft/Burglary</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="gang-activity" name="suspicion-type" value="gang-activity">
+                                <label for="gang-activity">Gang Activity</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="other" name="suspicion-type" value="other">
+                                <label for="other">Other Suspicious Activity</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Location Details -->
+                    <div class="form-group">
+                        <label for="location" class="required">Exact Location of Suspicious Activity</label>
+                        <input type="text" id="location" class="form-control" placeholder="Street address, landmarks, or GPS coordinates" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date-observed" class="required">Date Observed</label>
+                            <input type="date" id="date-observed" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="time-observed" class="required">Time Observed</label>
+                            <input type="time" id="time-observed" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="description" class="required">Detailed Description</label>
+                        <textarea id="description" class="form-control" rows="4" placeholder="Describe what you saw, who was involved, vehicles involved, and any other relevant details" required></textarea>
+                    </div>
+
+                    <!-- Evidence Upload -->
+                    <div class="form-group">
+                        <label for="evidence">Upload Evidence (Optional but helpful)</label>
+                        <input type="file" id="evidence" class="form-control" accept="image/*,video/*,.pdf" multiple>
+                        <div class="optional-note">You can upload photos, videos, or documents. Maximum 10MB total.</div>
+                    </div>
+
+                    <!-- Reporter Information (Optional) -->
+                    <div class="form-group">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">Your Information (Optional)</h3>
+                        <p class="optional-note" style="margin-bottom: 1rem;">This information is optional. If provided, it helps authorities follow up for more details. If left blank, your report will be anonymous.</p>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reporter-name">Your Name</label>
+                            <input type="text" id="reporter-name" class="form-control" placeholder="Optional - Leave blank for anonymity">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reporter-phone">Telephone Number</label>
+                            <input type="tel" id="reporter-phone" class="form-control" placeholder="Optional">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reporter-email">Email Address</label>
+                        <input type="email" id="reporter-email" class="form-control" placeholder="Optional">
+                    </div>
+
+                    <!-- Additional Information -->
+                    <div class="form-group">
+                        <label for="additional-info">Additional Information (Optional)</label>
+                        <textarea id="additional-info" class="form-control" rows="3" placeholder="Any other relevant information that might help authorities"></textarea>
+                    </div>
+
+                    <!-- Confidentiality Notice -->
+                    <div class="form-group" style="background-color: rgba(26, 79, 139, 0.05); padding: 1rem; border-radius: 6px;">
+                        <p style="font-size: 0.9rem; color: var(--primary);">
+                            <i class="fas fa-lock" style="margin-right: 0.5rem;"></i>
+                            <strong>Confidentiality Notice:</strong> Your report is confidential. Your personal information will only be shared with authorized law enforcement officials if you choose to provide it.
+                        </p>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="submit-buttons">
+                        <button type="button" id="report-police" class="btn btn-danger">
+                            <i class="fas fa-shield-alt"></i> Report to Police (911)
+                        </button>
+                        <button type="button" id="report-blog" class="btn btn-primary">
+                            <i class="fas fa-bullhorn"></i> Post to Community Blog
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>ChildGuard UG</h3>
+                    <p>Every Child Matters. Every Second Counts.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="report.html"><i class="fas fa-plus-circle"></i> Report Missing Child</a></li>
+                        <li><a href="report-suspicious.html"><i class="fas fa-exclamation-triangle"></i> Report Activity</a></li>
+                        <li><a href="news-blog.html"><i class="fas fa-newspaper"></i> News/Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Emergency Contacts</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:911"><i class="fas fa-phone"></i> Police Emergency: 911</a></li>
+                        <li><a href="tel:112"><i class="fas fa-ambulance"></i> Ambulance: 112</a></li>
+                        <li><a href="tel:0800199199"><i class="fas fa-child"></i> Child Helpline: 0800-199-199</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:report@childguardug.org"><i class="fas fa-envelope"></i> report@childguardug.org</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <span id="current-year">2025</span> ChildGuard UG. Created by Daniel Minjo for Science Fair 2025.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Report Submitted Modal -->
+    <div class="modal" id="reportModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Report Submitted Successfully!</h3>
+            <p id="modal-message">Your report has been received and will be processed accordingly.</p>
+            <div class="modal-btns">
+                <button id="view-blog" class="btn btn-primary">
+                    <i class="fas fa-newspaper"></i> View on News/Blog
+                </button>
+                <button id="close-modal-btn" class="btn btn-secondary">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Form validation
+        function validateForm() {
+            const suspicionTypes = document.querySelectorAll('input[name="suspicion-type"]:checked');
+            const location = document.getElementById('location').value;
+            const date = document.getElementById('date-observed').value;
+            const time = document.getElementById('time-observed').value;
+            const description = document.getElementById('description').value;
+            
+            if (suspicionTypes.length === 0) {
+                alert('Please select at least one type of suspicious activity.');
+                return false;
+            }
+            
+            if (!location || !date || !time || !description) {
+                alert('Please fill in all required fields.');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Format date for display
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return new Date(dateString).toLocaleDateString(undefined, options);
+        }
+
+        // Generate report ID
+        function generateReportId() {
+            return 'SA-' + new Date().getFullYear() + '-' + 
+                Math.floor(10000 + Math.random() * 90000);
+        }
+
+        // Store for suspicious activity reports
+        let suspiciousReports = [];
+
+        // Load existing reports from localStorage
+        function loadReports() {
+            const savedReports = localStorage.getItem('childGuardSuspiciousReports');
+            if (savedReports) {
+                suspiciousReports = JSON.parse(savedReports);
+            }
+        }
+
+        // Save reports to localStorage
+        function saveReports() {
+            localStorage.setItem('childGuardSuspiciousReports', JSON.stringify(suspiciousReports));
+        }
+
+        // Report to Police (911) handler
+        document.getElementById('report-police').addEventListener('click', function() {
+            if (!validateForm()) return;
+            
+            const reportData = gatherFormData();
+            reportData.reportType = 'police';
+            reportData.reportId = generateReportId();
+            reportData.reportedAt = new Date().toISOString();
+            
+            // Add to reports
+            suspiciousReports.unshift(reportData);
+            saveReports();
+            
+            // Show success modal
+            document.getElementById('modal-message').textContent = 
+                'Your report has been submitted to Uganda Police (911). Case Number: ' + reportData.reportId;
+            document.getElementById('reportModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+            
+            // Reset form
+            document.getElementById('suspiciousActivityForm').reset();
+        });
+
+        // Post to Blog handler
+        document.getElementById('report-blog').addEventListener('click', function() {
+            if (!validateForm()) return;
+            
+            const reportData = gatherFormData();
+            reportData.reportType = 'blog';
+            reportData.reportId = generateReportId();
+            reportData.reportedAt = new Date().toISOString();
+            
+            // Check if reporter wants to be anonymous
+            const reporterName = document.getElementById('reporter-name').value;
+            const reporterPhone = document.getElementById('reporter-phone').value;
+            const reporterEmail = document.getElementById('reporter-email').value;
+            
+            if (!reporterName && !reporterPhone && !reporterEmail) {
+                reportData.isAnonymous = true;
+            } else {
+                reportData.isAnonymous = false;
+            }
+            
+            // Add to reports
+            suspiciousReports.unshift(reportData);
+            saveReports();
+            
+            // Show success modal
+            document.getElementById('modal-message').textContent = 
+                'Your report has been posted to the Community News/Blog. Alert ID: ' + reportData.reportId;
+            document.getElementById('reportModal').classList.add('show');
+            document.body.style.overflow = 'hidden';
+            
+            // Reset form
+            document.getElementById('suspiciousActivityForm').reset();
+        });
+
+        // Gather form data
+        function gatherFormData() {
+            const suspicionTypes = [];
+            document.querySelectorAll('input[name="suspicion-type"]:checked').forEach(cb => {
+                suspicionTypes.push(cb.value);
+            });
+            
+            const evidenceInput = document.getElementById('evidence');
+            let evidenceFiles = [];
+            if (evidenceInput.files.length > 0) {
+                evidenceFiles = Array.from(evidenceInput.files).map(file => ({
+                    name: file.name,
+                    type: file.type,
+                    size: file.size
+                }));
+            }
+            
+            return {
+                suspicionTypes: suspicionTypes,
+                location: document.getElementById('location').value,
+                dateObserved: document.getElementById('date-observed').value,
+                timeObserved: document.getElementById('time-observed').value,
+                description: document.getElementById('description').value,
+                evidence: evidenceFiles,
+                reporterName: document.getElementById('reporter-name').value,
+                reporterPhone: document.getElementById('reporter-phone').value,
+                reporterEmail: document.getElementById('reporter-email').value,
+                additionalInfo: document.getElementById('additional-info').value
+            };
+        }
+
+        // Modal close handlers
+        const reportModal = document.getElementById('reportModal');
+        const closeModal = document.querySelector('.close-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const viewBlogBtn = document.getElementById('view-blog');
+        
+        closeModal.addEventListener('click', function() {
+            reportModal.classList.remove('show');
+            document.body.style.overflow = '';
+        });
+        
+        closeModalBtn.addEventListener('click', function() {
+            reportModal.classList.remove('show');
+            document.body.style.overflow = '';
+        });
+        
+        viewBlogBtn.addEventListener('click', function() {
+            reportModal.classList.remove('show');
+            document.body.style.overflow = '';
+            window.location.href = 'news-blog.html';
+        });
+
+        // Set current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Set minimum date to today for date observed
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date-observed').max = today;
+
+        // Intersection Observer for animations
+        const animateElements = document.querySelectorAll('.slide-up, .fade-in');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        animateElements.forEach(element => {
+            element.style.opacity = 0;
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(element);
+        });
+
+        // Load existing reports
+        document.addEventListener('DOMContentLoaded', function() {
+            loadReports();
+        });
+    </script>
+</body>
+</html>
